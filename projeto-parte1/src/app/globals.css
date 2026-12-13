@@ -43,10 +43,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .entrada-fundo{background:radial-gradient(60% 50% at 20% 25%,#FF4FA3 0,transparent 60%),radial-gradient(55% 55% at 80% 30%,#7B4DFF 0,transparent 60%),radial-gradient(60% 60% at 50% 90%,#18B7A0 0,transparent 60%),#1E1B3A}
 .barra-adicionar{width:100%;margin-top:16px;min-height:56px;font-size:17px}
 @media (min-width:768px){.barra-adicionar{width:100%}}
-.faixa{aspect-ratio:2/1}.faixa-curta{aspect-ratio:3/1}
-@media (min-width:768px){.faixa{aspect-ratio:16/6}.faixa-curta{aspect-ratio:16/4}}
+.faixa{aspect-ratio:5/2}.faixa-curta{aspect-ratio:3/1}
 
-/* Desktop: faixa de ilustração com altura limitada e menu que cabe em telas baixas */
-@media (min-width:768px){.faixa{aspect-ratio:auto;height:clamp(170px,30vh,270px)}.faixa-curta{aspect-ratio:auto;height:clamp(110px,16vh,160px)}.menu{overflow-y:auto}}
+/* Faixas de ilustração: proporção da arte (5:2) para não cortar; só limita a altura em telas largas */
+@media (min-width:768px){.faixa:not(.faixa-sala){max-height:320px}.faixa-curta{max-height:240px}.menu{overflow-y:auto}}
 @media (min-width:768px) and (max-height:900px){.menu-item{padding:6px 12px!important}.menu{padding-top:var(--space-16);padding-bottom:var(--space-16)}}
-@media (min-width:768px){.faixa img,.faixa-curta img{height:100%!important}}
+.faixa img,.faixa-curta img{height:100%!important}
