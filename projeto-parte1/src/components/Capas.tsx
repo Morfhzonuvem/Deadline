@@ -12,6 +12,16 @@ export function useCapa() { const [c, setC] = useState<CapaId>("montanhas"); use
 
 export function Capa({ id, altura = 200 }: { id: CapaId; altura?: number }) {
   const nome = CAPAS.find((c) => c.id === id)?.nome ?? id;
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={capaUrl(id)} alt={`Capa: ${nome}`} width={1600} height={400} decoding="async" style={{ width: "100%", height: altura, display: "block", objectFit: "cover" }} />;
+  const [anterior, setAnterior] = useState<CapaId>(id);
+  // a capa antiga fica embaixo até a nova terminar de aparecer (troca suave, D99)
+  useEffect(() => { const t = setTimeout(() => setAnterior(id), 520); return () => clearTimeout(t); }, [id]);
+  const estilo = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" } as const;
+  return (
+    <div style={{ position: "relative", width: "100%", height: altura, overflow: "hidden" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={capaUrl(anterior)} alt="" width={1600} height={400} decoding="async" style={estilo} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={id} src={capaUrl(id)} alt={`Capa: ${nome}`} width={1600} height={400} decoding="async" className="capa-fade" style={estilo} />
+    </div>
+  );
 }
