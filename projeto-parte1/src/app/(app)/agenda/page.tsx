@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AULAS_POR_DIA, SEMANA, TAREFAS, corDisciplina, nomeDisciplina } from "@/lib/exemplo";
-import { FERIADOS_2027, MESES, chave, dataCurta, feriadoDe } from "@/lib/calendario";
+import { FERIADOS_2027, MESES, ROTULO_CURTO, ROTULO_TIPO, INICIO_SEMESTRE, FIM_SEMESTRE, chave, ehSemAula, feriadoDe, periodoCurto } from "@/lib/calendario";
 import { EstadoVazio, Titulo } from "@/components/Pecas";
 import { Icon } from "@/components/Icon";
 import { FaixaCena } from "@/components/Cena";
@@ -71,7 +71,7 @@ function Mes() {
   const primeiro = new Date(ano, mes, 1).getDay();
   const dias = new Date(ano, mes + 1, 0).getDate();
   const celulas = [...Array(primeiro).fill(0), ...Array.from({ length: dias }, (_, i) => i + 1)];
-  const doMes = FERIADOS_2027.filter((f) => Number(f.data.slice(5, 7)) === mes + 1);
+  const doMes = FERIADOS_2027.filter((f) => Number(f.data.slice(5, 7)) === mes + 1 || (f.ate && Number(f.ate.slice(5, 7)) === mes + 1));
   return (
     <div className="duas" style={{ alignItems: "start" }}>
       <section>
@@ -85,25 +85,25 @@ function Mes() {
           {celulas.map((d, i) => {
             if (!d) return <span key={i} />;
             const f = feriadoDe(chave(ano, mes, d));
-            const util = new Date(ano, mes, d).getDay() % 6 !== 0;
+            const util = new Date(ano, mes, d).getDay() % 6 !== 0 && chave(ano, mes, d) >= INICIO_SEMESTRE && chave(ano, mes, d) <= FIM_SEMESTRE;
             return (
-              <div key={i} className="card" title={f?.nome} style={{ padding: 6, minHeight: 64, display: "grid", alignContent: "space-between", borderRadius: 12, background: f ? "var(--color-bg-subtle)" : undefined, borderColor: f ? "var(--color-danger-fill)" : undefined }}>
+              <div key={i} className="card" title={f?.nome} style={{ padding: 6, minHeight: 64, display: "grid", alignContent: "space-between", borderRadius: 12, background: f ? "var(--color-bg-subtle)" : undefined, borderColor: f && ehSemAula(f) ? "var(--color-danger-fill)" : undefined }}>
                 <span className="t-pequeno-semi">{d}</span>
-                {f ? <span className="t-legenda" style={{ color: "var(--color-text-danger)", fontWeight: 600, lineHeight: "14px" }}>{f.tipo === "feriado" ? "Sem aula" : "Facultativo"}</span>
+                {f ? <span className="t-legenda" style={{ color: ehSemAula(f) ? "var(--color-text-danger)" : "var(--color-text-primary)", fontWeight: 600, lineHeight: "14px" }}>{ROTULO_CURTO[f.tipo]}</span>
                   : util ? <i style={{ width: 8, height: 8, borderRadius: 99, background: "var(--color-accent-fill)" }} aria-label="Dia de aula" /> : <span />}
               </div>
             );
           })}
         </div>
-        <p className="t-legenda" style={{ color: "var(--color-text-secondary)", margin: "12px 0 0" }}>Ponto verde: dia com aula. As datas de início e fim do semestre entram quando a faculdade divulgar.</p>
+        <p className="t-legenda" style={{ color: "var(--color-text-secondary)", margin: "12px 0 0" }}>Ponto verde: dia com aula, de 01/02 a 30/06 de 2027. O calendário do 2º semestre entra quando a faculdade divulgar.</p>
       </section>
       <section>
-        <h2 className="t-h3" style={{ margin: "0 0 12px" }}>Feriados do mês</h2>
-        {doMes.length === 0 ? <EstadoVazio titulo="Sem feriados" texto="Mês cheio de aula." /> : (
+        <h2 className="t-h3" style={{ margin: "0 0 12px" }}>Datas do mês</h2>
+        {doMes.length === 0 ? <EstadoVazio titulo="Nenhuma data neste mês" texto="Sem feriados, provas ou marcos do calendário." /> : (
           <div style={{ display: "grid", gap: 8 }}>{doMes.map((f) => (
             <div key={f.data} className="card" style={{ display: "flex", gap: 12, alignItems: "center", padding: 12 }}>
-              <span className="t-h3" style={{ minWidth: 56 }}>{dataCurta(f.data)}</span>
-              <span style={{ flex: 1 }}><span className="t-corpo-semi" style={{ display: "block" }}>{f.nome}</span><span className="t-legenda" style={{ color: "var(--color-text-secondary)" }}>{f.tipo === "feriado" ? "Feriado nacional, sem aula" : "Ponto facultativo, a confirmar com a faculdade"}</span></span>
+              <span className="t-h3" style={{ minWidth: 56 }}>{periodoCurto(f)}</span>
+              <span style={{ flex: 1 }}><span className="t-corpo-semi" style={{ display: "block" }}>{f.nome}</span><span className="t-legenda" style={{ color: "var(--color-text-secondary)" }}>{ROTULO_TIPO[f.tipo]}</span></span>
             </div>
           ))}</div>
         )}
