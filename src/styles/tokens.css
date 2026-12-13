@@ -1,0 +1,49 @@
+/* Deadline: tokens de design (gerado das variáveis do Figma em 09/12/2026) */
+:root{
+  --brand-gelo:#EFF8FF;--brand-creme:#F9FFE5;--brand-oliva:#98C11D;--brand-lima:#BFFF00;
+  --brand-preto-avermelhado:#0D0302;--brand-preto-neutro:#101010;--brand-rosa-vermelho:#FF0056;--brand-vermelho:#FF0037;
+  --space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:999px;
+  --font-title:"Archivo Black",system-ui,sans-serif;--font-text:"Inter",system-ui,sans-serif;
+  --disc-01:#B4065F;--disc-01-texto:#F9FFE5; /* carmim */
+  --disc-02:#FE9CB5;--disc-02-texto:#101010; /* rosa-chiclete */
+  --disc-03:#B3260E;--disc-03-texto:#F9FFE5; /* tijolo */
+  --disc-04:#FB836D;--disc-04-texto:#101010; /* salmao */
+  --disc-05:#FD8706;--disc-05-texto:#101010; /* laranja */
+  --disc-06:#AA5F04;--disc-06-texto:#F9FFE5; /* caramelo */
+  --disc-07:#9C851A;--disc-07-texto:#101010; /* mostarda */
+  --disc-08:#FEE657;--disc-08-texto:#101010; /* amarelo */
+  --disc-09:#556E0A;--disc-09-texto:#F9FFE5; /* musgo */
+  --disc-10:#04A322;--disc-10-texto:#101010; /* verde */
+  --disc-11:#28F96C;--disc-11-texto:#101010; /* verde-neon */
+  --disc-12:#83FFE2;--disc-12-texto:#101010; /* menta */
+  --disc-13:#04B0A1;--disc-13-texto:#101010; /* turquesa */
+  --disc-14:#08BAF8;--disc-14-texto:#101010; /* azul-ceu */
+  --disc-15:#0160C1;--disc-15-texto:#F9FFE5; /* azul-royal */
+  --disc-16:#A19FFA;--disc-16-texto:#101010; /* lavanda */
+  --disc-17:#5E37E3;--disc-17-texto:#F9FFE5; /* violeta */
+  --disc-18:#BB45E4;--disc-18-texto:#101010; /* orquidea */
+  --disc-19:#F592FE;--disc-19-texto:#101010; /* lilas */
+  --disc-20:#FD3FA8;--disc-20-texto:#101010; /* pink */
+}
+/* Tema claro (padrão) */
+:root,[data-theme="claro"]{
+  --color-bg-base:#F2E9D8;--color-bg-surface:#F9F5EA;--color-bg-subtle:#E8DDC6;--color-bg-inverse:#26221E;
+  --color-text-primary:#26221E;--color-text-secondary:#574D40;--color-text-inverse:#F2E9D8;--color-text-on-accent:#1A1613;--color-text-on-danger:#1A1613;--color-text-danger:#C20042;
+  --color-border-default:#D3C6AC;--color-border-strong:#26221E;--color-accent-fill:#98C11D;--color-danger-fill:#FF0056;
+  --aura-opacidade:.6;
+}
+[data-theme="escuro"]{
+  --color-bg-base:#101010;--color-bg-surface:#151515;--color-bg-subtle:#202020;--color-bg-inverse:#242424;
+  --color-text-primary:#F9FFE5;--color-text-secondary:#B5BAA5;--color-text-inverse:#F9FFE5;--color-text-on-accent:#101010;--color-text-on-danger:#101010;--color-text-danger:#FF0037;
+  --color-border-default:#3A3A3A;--color-border-strong:#F9FFE5;--color-accent-fill:#BFFF00;--color-danger-fill:#FF0037;
+  --aura-opacidade:.35;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+  --color-bg-base:#101010;--color-bg-surface:#151515;--color-bg-subtle:#202020;--color-bg-inverse:#242424;
+  --color-text-primary:#F9FFE5;--color-text-secondary:#B5BAA5;--color-text-inverse:#F9FFE5;--color-text-on-accent:#101010;--color-text-on-danger:#101010;--color-text-danger:#FF0037;
+  --color-border-default:#3A3A3A;--color-border-strong:#F9FFE5;--color-accent-fill:#BFFF00;--color-danger-fill:#FF0037;--aura-opacidade:.35;}}
+/* Texto (Archivo Black nos títulos, Inter no corpo) */
+.t-display{font:400 40px/44px var(--font-title)}.t-h1{font:400 28px/32px var(--font-title)}.t-h2{font:400 22px/28px var(--font-title)}.t-h3{font:400 18px/24px var(--font-title)}
+.t-corpo{font:400 16px/24px var(--font-text)}.t-corpo-semi{font:600 16px/24px var(--font-text)}.t-pequeno{font:400 14px/20px var(--font-text)}.t-pequeno-semi{font:600 14px/20px var(--font-text)}
+.t-legenda{font:400 12px/16px var(--font-text)}.t-rotulo{font:600 11px/14px var(--font-text);letter-spacing:.06em;text-transform:uppercase}
