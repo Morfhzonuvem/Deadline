@@ -1,30 +1,27 @@
-import Link from "next/link";
-import { MenuDireita, Rodape } from "@/components/Navegacao";
-import { AvisoProvider } from "@/components/Aviso";
-import { Lateral } from "@/components/Lateral";
-import { Introducao } from "@/components/Introducao";
-import { Icon } from "@/components/Icon";
-import { AVISOS } from "@/lib/exemplo";
+import type { Metadata, Viewport } from "next";
+import "@fontsource/archivo-black/400.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "../styles/tokens.css";
+import "../styles/motion.css";
+import "./globals.css";
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const novos = AVISOS.filter((a) => !a.lido).length;
+export const metadata: Metadata = {
+  title: "Deadline",
+  description: "Aulas, entregas e anotações da turma num lugar só.",
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Deadline", statusBarStyle: "black-translucent" },
+};
+
+export const viewport: Viewport = { themeColor: "#101010", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AvisoProvider>
-      <div className="app">
-        <div className="miolo">
-          <div style={{ minWidth: 0 }}>
-            <div className="topo">
-              <span />
-              <Link href="/avisos" className="sino toque" aria-label={`Avisos, ${novos} novos`}><Icon nome="avisos" tamanho={22} />{novos > 0 && <b>{novos}</b>}</Link>
-            </div>
-            <main className="conteudo">{children}</main>
-          </div>
-          <Lateral />
-        </div>
-        <Rodape />
-        <MenuDireita />
-        <Introducao />
-      </div>
-    </AvisoProvider>
+    <html lang="pt-BR">
+      <body>
+        {children}
+      </body>
+    </html>
   );
 }
