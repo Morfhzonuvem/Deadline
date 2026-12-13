@@ -17,7 +17,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <span />
               <Link href="/avisos" className="sino toque" aria-label={`Avisos, ${novos} novos`}><Icon nome="avisos" tamanho={22} />{novos > 0 && <b>{novos}</b>}</Link>
             </div>
-            <main className="conteudo tela-entra">{children}</main>
+            <main className="conteudo">{children}</main>
           </div>
           <Lateral />
         </div>
