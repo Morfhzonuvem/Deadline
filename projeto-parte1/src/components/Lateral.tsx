@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AVISOS, ENTREGAS, corDisciplina } from "@/lib/exemplo";
-import { FERIADOS_2027, MESES, chave, dataCurta, feriadoDe } from "@/lib/calendario";
+import { FERIADOS_2027, MESES, chave, feriadoDe, periodoCurto } from "@/lib/calendario";
 import { Icon } from "./Icon";
 
 function MiniMes() {
@@ -32,7 +32,8 @@ function MiniMes() {
 export function Lateral() {
   const caminho = usePathname();
   if (caminho.startsWith("/perfil")) return null; // o perfil ocupa a área toda
-  const proximo = FERIADOS_2027[0];
+  const hojeIso = chave(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  const proximo = FERIADOS_2027.find((f) => (f.ate ?? f.data) >= hojeIso) ?? FERIADOS_2027[0];
   return (
     <aside className="lateral" aria-label="Resumo">
       <section className="card"><MiniMes /><Link href="/agenda" className="t-pequeno-semi" style={{ display: "inline-flex", gap: 4, alignItems: "center", marginTop: 10 }}>Abrir calendário <Icon nome="seta-direita" tamanho={14} /></Link></section>
@@ -49,7 +50,7 @@ export function Lateral() {
           </Link>
         ))}
       </section>
-      <section className="card"><p className="t-legenda" style={{ margin: 0, color: "var(--color-text-secondary)" }}>Primeiro feriado de 2027</p><p className="t-pequeno-semi" style={{ margin: 0 }}>{proximo.nome}, {dataCurta(proximo.data)}</p></section>
+      <section className="card"><p className="t-legenda" style={{ margin: 0, color: "var(--color-text-secondary)" }}>Próxima data do calendário</p><p className="t-pequeno-semi" style={{ margin: 0 }}>{proximo.nome}, {periodoCurto(proximo)}</p></section>
     </aside>
   );
 }
