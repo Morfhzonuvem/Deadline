@@ -42,7 +42,7 @@ export function Cena({ periodo, clima, sala = false, altura }: { periodo: Period
   }
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt={`Ilustração: ${rotulo}`} width={1600} height={640} decoding="async" onError={() => setFalhou(src)}
-    style={{ width: "100%", height: altura ?? "100%", display: "block", objectFit: "cover", objectPosition: sala ? "center bottom" : "center 65%" }} />;
+    style={{ width: "100%", height: altura ?? "100%", display: "block", objectFit: "cover", objectPosition: "center" }} />;
 }
 
 /* Faixa de ilustração: segue a preferência salva (automática ou manual). Na tela de Aulas, mostra a sala com o clima. */
@@ -54,7 +54,7 @@ export function FaixaCena({ curta = false, sala = false, legenda }: { curta?: bo
   const clima = pref.clima;
   return (
     <section aria-label="Ilustração do momento">
-      <div className={curta ? "faixa faixa-curta" : "faixa"} style={{ borderRadius: 20, overflow: "hidden", border: "1px solid var(--color-border-default)", position: "relative", background: "var(--color-bg-subtle)" }}>
+      <div className={curta ? "faixa faixa-curta" : sala ? "faixa faixa-sala" : "faixa"} style={{ borderRadius: 20, overflow: "hidden", border: "1px solid var(--color-border-default)", position: "relative", background: "var(--color-bg-subtle)" }}>
         <Cena periodo={periodo} clima={clima} sala={sala} />
         {legenda && <span className="t-legenda" style={{ position: "absolute", left: 12, bottom: 10, background: "color-mix(in srgb, var(--color-bg-surface) 82%, transparent)", color: "var(--color-text-primary)", padding: "3px 10px", borderRadius: 99, fontWeight: 600 }}>{legenda}</span>}
       </div>
